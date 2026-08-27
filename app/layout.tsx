@@ -3,26 +3,19 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'KJR Investments Ltd | Clearing & Forwarding Across East Africa',
-  description: 'Reliable customs clearance, freight forwarding, and cross-border logistics for businesses moving goods across East Africa.',
-  keywords: ['clearing and forwarding Uganda', 'customs clearance', 'freight forwarding', 'East Africa logistics'],
-  generator: 'v0.app',
+  title: { default: 'KJR Investments Ltd | Supply, Transport, Clearing & Forwarding', template: '%s | KJR Investments Ltd' },
+  description: 'KJR Investments Ltd provides supply, transport, clearing, and forwarding support for businesses moving goods across Uganda and East Africa.',
+  keywords: ['KJR Investments Ltd Uganda', 'clearing and forwarding Uganda', 'cargo transport Uganda', 'freight forwarding Uganda', 'supply and logistics services Uganda'],
+  metadataBase: new URL('https://kjrinvestments.example'),
+  alternates: { canonical: '/' },
+  openGraph: { title: 'KJR Investments Ltd | Moving business forward', description: 'Supply, transport, clearing, and forwarding support across Uganda and East Africa.', url: 'https://kjrinvestments.example', siteName: 'KJR Investments Ltd', type: 'website' },
+  robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#0d3941',
-  width: 'device-width',
-  initialScale: 1,
-}
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#092332', width: 'device-width', initialScale: 1 }
+
+const structuredData = { '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'], name: 'KJR Investments Ltd', description: 'Supply, transport, clearing, and forwarding services in Uganda and East Africa.', url: 'https://kjrinvestments.example', telephone: '[PHONE NUMBER – CONFIRM]', email: '[EMAIL ADDRESS – CONFIRM]', address: { '@type': 'PostalAddress', addressCountry: 'UG', streetAddress: '[PHYSICAL OFFICE ADDRESS – CONFIRM]' } }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" className="bg-background">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
-    </html>
-  )
+  return <html lang="en" className="bg-background"><body className="antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
