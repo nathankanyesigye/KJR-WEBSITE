@@ -133,7 +133,8 @@ export default function Page() {
     return () => form.removeEventListener('submit', submit, true)
   }, [])
 
-  const whatsappHref = content.company.whatsapp.startsWith('[') ? '#contact' : `https://wa.me/${content.company.whatsapp.replace(/\D/g, '')}`
+  const whatsappNumber = content.company.whatsapp.replace(/\D/g, '')
+  const whatsappHref = content.company.whatsapp.startsWith('[') ? '#contact' : `https://wa.me/${whatsappNumber.startsWith('0') ? `256${whatsappNumber.slice(1)}` : whatsappNumber}`
 
   return (
     <main>
